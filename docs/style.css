@@ -1,0 +1,440 @@
+:root {
+  --bg: #0b0f19;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-2: rgba(255, 255, 255, 0.3);
+  --text: rgba(255, 255, 255, 0.92);
+  --muted: rgba(255, 255, 255, 0.7);
+  --border: rgba(255, 255, 255, 0.14);
+  --focus: rgba(255, 255, 255, 0.35);
+  --error: #e53935;
+
+  --radius: 18px;
+  --gap: 14px;
+  --container: 960px;
+
+  --fab-h: 52px;
+  --fab-pad: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 50% -20%, rgba(255, 255, 255, 0.12), transparent 60%), var(--bg);
+  color: var(--text);
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Ubuntu,
+    Cantarell,
+    Noto Sans,
+    sans-serif;
+  line-height: 1.35;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: 100%;
+  margin: 0;
+  padding: 18px 0 28px;
+}
+
+.app-header {
+  padding: 22px 16px 4px;
+  position: relative;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.2px;
+}
+
+.app-subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+/* Settings button */
+.settings-btn {
+  position: absolute;
+  top: 22px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.settings-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.settings-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+}
+
+.card {
+  text-align: left;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--surface), rgba(255, 255, 255, 0.03));
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.card:active {
+  transform: translateY(1px);
+}
+
+.card-title {
+  font-weight: 650;
+  font-size: 18px;
+}
+
+.card-subtitle {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (min-width: 720px) {
+  .container {
+    width: min(var(--container), calc(100% - 32px));
+    margin: 0 auto;
+  }
+  .app-header {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .settings-btn {
+    right: 0;
+  }
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Voice error component */
+.voice-error {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--error);
+  border-radius: var(--radius);
+  background: rgba(229, 57, 53, 0.15);
+  color: var(--error);
+  text-align: center;
+}
+
+.voice-error[hidden] {
+  display: none;
+}
+
+/* Settings dialog */
+.settings-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, calc(100% - 32px));
+  max-width: none;
+  max-height: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.settings-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.settings-body {
+  padding: 24px;
+  text-align: center;
+}
+
+.settings-header {
+  margin-bottom: 24px;
+}
+
+.settings-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.language-selector {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.flag-radio {
+  cursor: pointer;
+}
+
+.flag-radio input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flag-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  font-size: 32px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.flag-radio input:checked + .flag-label {
+  border-color: var(--text);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.flag-radio input:focus-visible + .flag-label {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.settings-dialog .back-fab {
+  position: static;
+  margin-top: 24px;
+  width: 100%;
+}
+
+/* Fullscreen dialog */
+.fullscreen-dialog {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.fullscreen-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.dialog-body {
+  min-height: 100vh;
+  padding: 18px 16px calc(24px + var(--fab-h) + var(--fab-pad));
+  width: min(var(--container), 100%);
+  margin: 0 auto;
+}
+
+.dialog-header {
+  padding-top: 10px;
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.dialog-subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.back-fab {
+  position: fixed;
+  right: var(--fab-pad);
+  bottom: var(--fab-pad);
+  height: var(--fab-h);
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.back-fab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.placeholder {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Ääniajastin */
+.tts-timer {
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface), rgba(255, 255, 255, 0.03));
+  padding: 14px;
+}
+
+.tts-controls-top {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.time-center {
+  display: grid;
+  place-items: center;
+  min-height: 46vh;
+  padding: 10px 0;
+}
+
+#tts-time,
+#ttsclock-time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+  font-size: clamp(44px, 10vw, 84px);
+}
+
+.tts-controls-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.toggle-btn {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+  min-width: 220px;
+}
+
+.toggle-btn[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.toggle-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.icon-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.icon-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Speaker toggle button */
+.speaker-toggle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.speaker-toggle svg {
+  width: 32px;
+  height: 32px;
+}
+
+.speaker-toggle[aria-pressed='true'] {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--text);
+}
+
+.speaker-toggle[aria-pressed='false'] {
+  background: rgba(255, 255, 255, 0.04);
+  opacity: 0.6;
+}
+
+.hint {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--muted);
+  min-height: 1.25em;
+}

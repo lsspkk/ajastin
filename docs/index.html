@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ajastin</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 class="app-title" data-t="appTitle">Ajastin</h1>
+      <p class="app-subtitle" data-t="appSubtitle">Valitse toiminto</p>
+      <button class="settings-btn" type="button" data-open-dialog="dialog-settings" aria-label="Asetukset">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.36 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.23 0 .43-.17.48-.41l.36-2.54c.59-.24 1.13-.57 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="container">
+      <section class="card-grid" aria-label="Toiminnot">
+        <button class="card" type="button" data-open-dialog="dialog-aaaniajastin">
+          <div class="card-title" data-t="timerCardTitle">Ääniajastin</div>
+          <div class="card-subtitle" data-t="timerCardSubtitle">Puhu aikaa: min / 10 sek</div>
+        </button>
+
+        <button class="card" type="button" data-open-dialog="dialog-aanikello">
+          <div class="card-title" data-t="clockCardTitle">Äänikello</div>
+          <div class="card-subtitle" data-t="clockCardSubtitle">Lue kellonaika: 1 / 10 min / 1 h</div>
+        </button>
+      </section>
+
+      <!-- Voice error component -->
+      <div class="voice-error" id="voice-error" hidden>
+        <p data-t="noVoiceError">Ääntä ei löydy. Tarkista selaimesi asetukset.</p>
+      </div>
+    </main>
+
+    <!-- Settings Dialog -->
+    <dialog class="settings-dialog" id="dialog-settings" aria-label="Asetukset">
+      <div class="settings-body">
+        <header class="settings-header">
+          <h2 class="settings-title" data-t="settingsTitle">Ääniasetukset</h2>
+        </header>
+
+        <div class="language-selector" role="radiogroup" aria-label="Kieli">
+          <label class="flag-radio">
+            <input type="radio" name="language" value="fi" />
+            <span class="flag-label">🇫🇮</span>
+          </label>
+          <label class="flag-radio">
+            <input type="radio" name="language" value="es" />
+            <span class="flag-label">🇪🇸</span>
+          </label>
+          <label class="flag-radio">
+            <input type="radio" name="language" value="de" />
+            <span class="flag-label">🇩🇪</span>
+          </label>
+          <label class="flag-radio">
+            <input type="radio" name="language" value="fr" />
+            <span class="flag-label">🇫🇷</span>
+          </label>
+        </div>
+
+        <button class="back-fab" type="button" data-close-dialog aria-label="Sulje">✓</button>
+      </div>
+    </dialog>
+
+    <!-- Ääniajastin -->
+    <dialog class="fullscreen-dialog" id="dialog-aaaniajastin" aria-label="Ääniajastin">
+      <div class="dialog-body">
+        <header class="dialog-header">
+          <h2 class="dialog-title" data-t="timerTitle">Ääniajastin</h2>
+          <p class="dialog-subtitle" data-t="timerSubtitle">Lue aika ääneen valituin välein</p>
+        </header>
+
+        <section class="tts-timer" aria-label="Ääniajastin">
+          <div class="tts-controls-top" role="group" aria-label="Ääniluku väli">
+            <button class="chip" type="button" id="tts-toggle-minute" aria-pressed="true" data-t="min">Min</button>
+            <button class="chip" type="button" id="tts-toggle-10s" aria-pressed="true" data-t="sec10">10 Sek</button>
+          </div>
+
+          <div class="time-center" aria-label="Aika" aria-live="polite">
+            <span id="tts-time">00:00:00</span>
+          </div>
+
+          <div class="tts-controls-bottom" role="group" aria-label="Ohjaimet">
+            <button class="icon-btn" type="button" id="tts-play" aria-label="Käynnistä">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+            </button>
+            <button class="icon-btn" type="button" id="tts-pause" aria-label="Tauko">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+              </svg>
+            </button>
+            <button class="icon-btn" type="button" id="tts-stop" aria-label="Pysäytä">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6h12v12H6z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <p class="hint" id="tts-status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <button class="back-fab" type="button" data-close-dialog aria-label="Takaisin" data-t="back">Takaisin</button>
+    </dialog>
+
+    <!-- Äänikello -->
+    <dialog class="fullscreen-dialog" id="dialog-aanikello" aria-label="Äänikello">
+      <div class="dialog-body">
+        <header class="dialog-header">
+          <h2 class="dialog-title" data-t="clockTitle">Äänikello</h2>
+          <p class="dialog-subtitle" data-t="clockSubtitle">Lue kellonaika ääneen valituin välein</p>
+        </header>
+
+        <section class="tts-timer" aria-label="Äänikello">
+          <div class="tts-controls-top" role="group" aria-label="Ääniluku väli">
+            <button class="chip" type="button" id="ttsclock-interval-1m" aria-pressed="false" data-t="min1">1 min</button>
+            <button class="chip" type="button" id="ttsclock-interval-10m" aria-pressed="true" data-t="min10">10 min</button>
+            <button class="chip" type="button" id="ttsclock-interval-1h" aria-pressed="true" data-t="hour1">1 h</button>
+          </div>
+
+          <div class="time-center" aria-label="Kellonaika" aria-live="polite">
+            <span id="ttsclock-time">00:00:00</span>
+          </div>
+
+          <div class="tts-controls-bottom" role="group" aria-label="Ohjaimet">
+            <button class="icon-btn speaker-toggle" type="button" id="ttsclock-toggle" aria-pressed="false" aria-label="Ääni pois päältä">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+              </svg>
+            </button>
+          </div>
+
+          <p class="hint" id="ttsclock-status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <button class="back-fab" type="button" data-close-dialog aria-label="Takaisin" data-t="back">Takaisin</button>
+    </dialog>
+
+    <script src="./translation-service.js" defer></script>
+    <script src="./tts-service.js" defer></script>
+    <script src="./tts-timer.js" defer></script>
+    <script src="./tts-clock.js" defer></script>
+  </body>
+</html>
