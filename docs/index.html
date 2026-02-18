@@ -37,33 +37,35 @@
     </main>
 
     <!-- Settings Dialog -->
-    <dialog class="settings-dialog" id="dialog-settings" aria-label="Asetukset">
-      <div class="settings-body">
-        <header class="settings-header">
-          <h2 class="settings-title" data-t="settingsTitle">Ääniasetukset</h2>
+    <dialog class="fullscreen-dialog" id="dialog-settings" aria-label="Asetukset">
+      <div class="dialog-body">
+        <header class="dialog-header">
+          <h2 class="dialog-title" data-t="settingsTitle">Ääniasetukset</h2>
         </header>
 
-        <div class="language-selector" role="radiogroup" aria-label="Kieli">
-          <label class="flag-radio">
-            <input type="radio" name="language" value="fi" />
-            <span class="flag-label">🇫🇮</span>
-          </label>
-          <label class="flag-radio">
-            <input type="radio" name="language" value="es" />
-            <span class="flag-label">🇪🇸</span>
-          </label>
-          <label class="flag-radio">
-            <input type="radio" name="language" value="de" />
-            <span class="flag-label">🇩🇪</span>
-          </label>
-          <label class="flag-radio">
-            <input type="radio" name="language" value="fr" />
-            <span class="flag-label">🇫🇷</span>
-          </label>
+        <div class="settings-section">
+          <div class="language-selector" role="radiogroup" aria-label="Kieli">
+            <label class="flag-radio">
+              <input type="radio" name="language" value="fi" />
+              <span class="flag-label">🇫🇮</span>
+            </label>
+            <label class="flag-radio">
+              <input type="radio" name="language" value="es" />
+              <span class="flag-label">🇪🇸</span>
+            </label>
+            <label class="flag-radio">
+              <input type="radio" name="language" value="de" />
+              <span class="flag-label">🇩🇪</span>
+            </label>
+            <label class="flag-radio">
+              <input type="radio" name="language" value="fr" />
+              <span class="flag-label">🇫🇷</span>
+            </label>
+          </div>
         </div>
-
-        <button class="back-fab" type="button" data-close-dialog aria-label="Sulje">✓</button>
       </div>
+
+      <button class="back-fab" type="button" data-close-dialog aria-label="Sulje" data-t="back">Takaisin</button>
     </dialog>
 
     <!-- Ääniajastin -->

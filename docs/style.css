@@ -163,39 +163,11 @@ button {
   display: none;
 }
 
-/* Settings dialog */
-.settings-dialog {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(360px, calc(100% - 32px));
-  max-width: none;
-  max-height: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0;
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-}
-
-.settings-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.55);
-}
-
-.settings-body {
-  padding: 24px;
-  text-align: center;
-}
-
-.settings-header {
-  margin-bottom: 24px;
-}
-
-.settings-title {
-  margin: 0;
-  font-size: 20px;
+.settings-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .language-selector {
@@ -240,16 +212,10 @@ button {
   outline-offset: 2px;
 }
 
-.settings-dialog .back-fab {
-  position: static;
-  margin-top: 24px;
-  width: 100%;
-}
-
 /* Fullscreen dialog */
 .fullscreen-dialog {
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   max-width: none;
   max-height: none;
   border: 0;
@@ -257,6 +223,9 @@ button {
   margin: 0;
   background: var(--bg);
   color: var(--text);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .fullscreen-dialog::backdrop {
@@ -264,10 +233,20 @@ button {
 }
 
 .dialog-body {
-  min-height: 100vh;
-  padding: 18px 16px calc(24px + var(--fab-h) + var(--fab-pad));
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px 16px;
   width: min(var(--container), 100%);
   margin: 0 auto;
+}
+
+.fullscreen-dialog > .back-fab {
+  position: static;
+  flex-shrink: 0;
+  align-self: flex-end;
+  margin: 8px var(--fab-pad) var(--fab-pad);
 }
 
 .dialog-header {
@@ -314,6 +293,9 @@ button {
 
 /* Ääniajastin */
 .tts-timer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   margin-top: 18px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -346,9 +328,9 @@ button {
 }
 
 .time-center {
+  flex: 1;
   display: grid;
   place-items: center;
-  min-height: 46vh;
   padding: 10px 0;
 }
 
